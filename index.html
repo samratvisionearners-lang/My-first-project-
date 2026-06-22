@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>King – Content Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #181818;
+      --gold: #FFD700;
+      --gold2: #FFA500;
+      --white: #f5f5f5;
+      --muted: #888;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .crown {
+      font-size: 4rem;
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 0.5rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 20vw, 10rem);
+      line-height: 0.9;
+      background: linear-gradient(135deg, var(--gold), var(--gold2), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 4px;
+    }
+
+    .hero-tagline {
+      margin-top: 1.2rem;
+      font-size: clamp(0.85rem, 3vw, 1rem);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-tagline span {
+      color: var(--gold);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #ccc;
+      max-width: 600px;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    .gold-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      border-radius: 2px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 5rem 1.5rem;
+      background: var(--dark);
+    }
+
+    .cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-text {
+      color: var(--muted);
+      margin: 1rem 0 2rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #000;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #444;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="crown">👑</div>
+    <h1 class="hero-name">King</h1>
+    <p class="hero-tagline">
+      <span>Content Creator</span> &nbsp;·&nbsp; Video Editor &nbsp;·&nbsp; Thumbnail Designer
+    </p>
+    <p class="scroll-hint">↓ Scroll</p>
+  </div>
+
+  <!-- ABOUT -->
+  <section>
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">Making Content<br/>That Hits Different</h2>
+    <p class="about-text">
+      I'm King — a passionate content creator who lives and breathes digital media.
+      From crafting cinematic video edits to designing eye-catching thumbnails,
+      I help creators and brands stand out in a crowded feed.
+      Every frame I touch tells a story. Every thumbnail I design stops the scroll.
+    </p>
+  </section>
+
+  <div class="gold-line"></div>
+
+  <!-- SERVICES -->
+  <section>
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">My Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🎬</div>
+        <div class="service-name">Video Editing</div>
+        <p class="service-desc">
+          Fast-paced cuts, smooth transitions, color grading — I edit videos that keep viewers hooked from first to last second.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🖼️</div>
+        <div class="service-name">Thumbnail Design</div>
+        <p class="service-desc">
+          Bold, click-worthy thumbnails designed to maximize CTR and make your videos impossible to scroll past.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-name">Content Creation</div>
+        <p class="service-desc">
+          From concept to final post — I create engaging content for YouTube, Instagram, TikTok and beyond.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <p class="section-label">Let's Work</p>
+      <h2 class="section-title">Ready to Level<br/>Up Your Content?</h2>
+      <p class="cta-text">
+        Whether you need a video edited, a thumbnail designed, or full content strategy —
+        I'm here to make it happen. Let's create something great together.
+      </p>
+      <a href="mailto:king@email.com" class="cta-btn">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 KING &nbsp;·&nbsp; ALL RIGHTS RESERVED
+  </footer>
+
+</body>
+</html>
